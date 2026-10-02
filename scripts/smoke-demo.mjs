@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 
 // Read-only smoke check. OTP and orders are covered by isolated backend tests.
-const origin = "http://localhost:3000";
+const origin = (process.env.SMOKE_ORIGIN || "http://localhost:3000").replace(/\/$/, "");
 const base = `${origin}/api/store/`;
 for (const route of ["/", "/products", "/categories", "/brands", "/subcategories", "/login", "/account", "/checkout", "/admin", "/help"]) {
   assert.equal((await fetch(origin + route)).status, 200, route);
@@ -19,7 +19,7 @@ assert.ok(taxonomy.categories.length > 0);
 assert.ok(taxonomy.brands.length > 0);
 assert.ok(taxonomy.brands.every(brand => typeof brand.image === 'string'));
 const options = await read("orders/options");
-assert.ok(["catalog", "cod", "demo", "portfolio"].includes(options.mode));
+assert.ok(["catalog", "cod", "demo", "portfolio", "stripe_test"].includes(options.mode));
 for (const path of ["auth/me", "account", "orders/mine", "admin/products", "admin/orders"]) {
   assert.equal((await fetch(base + path)).status, 401, path);
 }

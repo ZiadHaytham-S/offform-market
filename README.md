@@ -98,7 +98,7 @@ Frontend interaction tests use Vitest, Testing Library and jsdom. See [account a
 - Backend project root: `backend`. Build with `npm run build`, start with `npm run start:prod`; a multi-stage Dockerfile is included.
 - Backend environment: `NODE_ENV=production`, `HOST=0.0.0.0`, hosting `PORT`, `MONGODB_URI`, unique `JWT_SECRET`, optional separate `OTP_SECRET`, the frontend's HTTPS `FRONTEND_URL`, SMTP credentials and `CHECKOUT_MODE=cod` or `catalog`.
 - Use a verified email sender and the provider's domain/DNS instructions. Configure Atlas network access for the backend host. Do not expose the private admin password publicly.
-- Configure your reverse proxy so Next.js sees the correct public origin for its origin checks. No deployment has been performed automatically.
+- Configure your reverse proxy so Next.js sees the correct public origin for its origin checks. The deployed storefront and API use separate Vercel projects; see [deployment settings and checks](docs/DEPLOYMENT.md).
 
 Rate limiting is currently in memory per API instance/source IP. Through the frontend gateway, multiple users can share the gateway IP. For larger deployments configure a trusted proxy/client identity strategy and shared rate-limit storage. SMTP delivery monitoring, password recovery, real payment/refund integration, shipping integrations and catalogue uploads are not implemented. Account and administration UI copy is currently English.
 
